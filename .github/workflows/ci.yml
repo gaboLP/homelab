@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  secret-scan:
+    name: Escaneo de secretos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  validate-compose:
+    name: Validar docker-compose
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar sintaxis por servicio
+        run: |
+          for dir in immich adguard navidrome; do
+            if [ -f "$dir/docker-compose.yml" ]; then
+              echo "== Validando $dir =="
+              [ -f "$dir/.env.example" ] && cp "$dir/.env.example" "$dir/.env"
+              (cd "$dir" && docker compose config -q)
+              rm -f "$dir/.env"
+            fi
+          done
