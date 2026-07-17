@@ -1,0 +1,24 @@
+# Secretos (solo Immich usa .env)
+.env
+*.env
+!*.env.example
+
+# Datos y volúmenes de cada servicio — nunca se publican
+immich/library/
+immich/postgres/
+adguard/workdir/
+adguard/confdir/
+navidrome/config/
+navidrome/musica/
+
+# Genéricos
+**/*.db
+**/*.db-shm
+**/*.db-wal
+*.pem
+*.key
+id_rsa*
+known_hosts
+*.token
+.DS_Store
+*.swp
